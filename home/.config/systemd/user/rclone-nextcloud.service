@@ -1,6 +1,6 @@
 [Unit]
-Description=rclone-onedrive
-AssertPathIsDirectory=%h/OneDrive
+Description=rclone-nextcloud
+AssertPathIsDirectory=%h/Nextcloud
 
 
 # Make sure we have network enabled
@@ -9,10 +9,10 @@ After=network-online.target
 [Service]
 Type=simple
 
-ExecStart=/usr/bin/rclone --vfs-cache-mode writes mount OneDrive: %h/OneDrive
+ExecStart=/usr/bin/rclone --vfs-cache-mode writes mount Nextcloud: %h/Nextcloud
 
 # Perform lazy unmount
-ExecStop=/usr/bin/fusermount -zu %h/OneDrive
+ExecStop=/usr/bin/fusermount -zu %h/Nextcloud
 
 # Restart the service whenever rclone exists with non-zero exit code
 Restart=on-failure

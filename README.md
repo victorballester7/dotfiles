@@ -56,4 +56,4 @@ private/           gitignored; stowed into ~ if present (e.g. .ssh/config)
 `private/` is not committed (this repo is public). Keep a copy somewhere safe (e.g. in `pass` or a private repo) and drop it into `private/` on a new machine before running `install.sh link`.
 
 > [!NOTE]
-> In order to access certain recursive-browser features from a folder inside OneDrive, create a link from that folder to `~/Desktop` or another folder that is not inside `~/OneDrive`.
+> In order to access certain recursive-browser features from a folder inside Nextcloud, create a link from that folder to `~/Desktop` or another folder that is not inside `~/Nextcloud`.

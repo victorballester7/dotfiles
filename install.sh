@@ -209,6 +209,7 @@ do_system() {
     case $f in
       /etc/default/grub) sudo grub-mkconfig -o /boot/grub/grub.cfg ;;
       /etc/udev/rules.d/*) sudo udevadm control --reload-rules && sudo udevadm trigger ;;
+      /etc/udev/hwdb.d/*) sudo systemd-hwdb update && sudo udevadm trigger --subsystem-match=input --action=change ;;
       /etc/systemd/*) sudo systemctl daemon-reload ;;
     esac
   done
@@ -225,11 +226,11 @@ do_services() {
   [[ $(systemctl get-default) == multi-user.target ]] || sudo systemctl set-default multi-user.target
 
   systemctl --user daemon-reload
-  if rclone listremotes 2>/dev/null | grep -qx 'OneDrive:'; then
-    mkdir -p "$HOME/OneDrive"
-    systemctl --user enable --now rclone-onedrive
+  if rclone listremotes 2>/dev/null | grep -qx 'Nextcloud:'; then
+    mkdir -p "$HOME/Nextcloud"
+    systemctl --user enable --now rclone-nextcloud
   else
-    warn "rclone remote 'OneDrive' not configured: run 'rclone config', then ./install.sh services"
+    warn "rclone remote 'Nextcloud' not configured: run 'rclone config', then ./install.sh services"
   fi
 }
 

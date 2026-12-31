@@ -121,12 +121,12 @@ require("mounts"):setup({
 		{ name = "hpc", sshfs = "vb824@hpc:/rds/general/user/vb824/home/Desktop/", path = "~/hosts/hpc" },
 		{ name = "nodes", sshfs = "vb824@typhoon:/home/vb824/Desktop/", path = "~/hosts/nodes" },
 		{
-			name = "OneDrive",
+			name = "Nextcloud",
 			kind = "cloud",
-			source = "rclone OneDrive:",
-			path = "~/OneDrive",
-			mount = { "systemctl", "--user", "start", "rclone-onedrive" },
-			unmount = { "systemctl", "--user", "stop", "rclone-onedrive" },
+			source = "rclone Nextcloud:",
+			path = "~/Nextcloud",
+			mount = { "systemctl", "--user", "start", "rclone-nextcloud" },
+			unmount = { "systemctl", "--user", "stop", "rclone-nextcloud" },
 		},
 		-- gvfs URIs work too, e.g.:
 		-- { name = "NAS", uri = "smb://nas.local/share" },
