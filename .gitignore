@@ -12,3 +12,8 @@ home/.config/hypr/noctalia.lua
 home/.config/btop/themes/
 home/.config/btop/*.log
 home/.config/systemd/user/*.wants/
+
+# makepkg output: only the recipe and its patches are tracked
+/packages/pkgbuilds/*/*
+!/packages/pkgbuilds/*/PKGBUILD
+!/packages/pkgbuilds/*/*.patch

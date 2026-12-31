@@ -1,0 +1,21 @@
+--- a/worker/imap/worker.go	2026-07-28 17:38:48.000000000 +0100
++++ b/worker/imap/worker.go	2026-10-21 12:15:56.827865731 +0100
+@@ -314,6 +314,10 @@
+ 			w.seqMap.Put(msg.Uid)
+ 		}
+ 		systemFlags, keywordFlags := translateImapFlags(msg.Flags)
++		// A FETCH response carrying FLAGS lists all the flags of the message
++		// (e.g. Exchange answers a STORE with unilateral FETCH responses
++		// without UID), so flags removed elsewhere must be cleared too.
++		_, hasFlags := msg.Items[imap.FetchFlags]
+ 		w.worker.PostMessage(&types.MessageInfo{
+ 			Info: &models.MessageInfo{
+ 				BodyStructure: translateBodyStructure(msg.BodyStructure),
+@@ -324,6 +328,7 @@
+ 				InternalDate:  msg.InternalDate,
+ 				Uid:           w.Uint32ToUid(msg.Uid),
+ 			},
++			ReplaceFlags: hasFlags,
+ 		}, nil)
+ 	case *client.ExpungeUpdate:
+ 		// We're notified of a message deletion. There are two cases:
