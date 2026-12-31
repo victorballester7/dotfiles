@@ -37,6 +37,9 @@ for i = 1, 10 do
 	local key = i % 10
 	hl.bind(m .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind(m .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	-- ALT adds 10: ALT + 1 -> 11, ..., ALT + 0 -> 20
+	hl.bind(m .. " + ALT + " .. key, hl.dsp.focus({ workspace = i + 10 }))
+	hl.bind(m .. " + ALT + SHIFT + " .. key, hl.dsp.window.move({ workspace = i + 10 }))
 end
 
 -- Switch to next/prev

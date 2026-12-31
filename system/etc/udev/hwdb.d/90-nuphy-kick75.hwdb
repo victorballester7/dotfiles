@@ -1,0 +1,10 @@
+# NuPhy Kick75 stays in Mac mode (F-keys without Fn), where it sends Alt and Win
+# swapped. Swap them back here so the key labelled Win is Super: Hyprland >= 0.57
+# binds ignore xkb's altwin:swap_alt_win.
+# 19F5:1026 = USB cable, 19F5:2620 = 2.4GHz dongle
+evdev:input:b0003v19F5p1026*
+evdev:input:b0003v19F5p2620*
+ KEYBOARD_KEY_700e2=leftmeta
+ KEYBOARD_KEY_700e3=leftalt
+ KEYBOARD_KEY_700e6=rightmeta
+ KEYBOARD_KEY_700e7=rightalt
