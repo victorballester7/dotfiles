@@ -28,6 +28,9 @@ image/bmp=mpv.desktop
 image/tiff=mpv.desktop
 image/avif=mpv.desktop
 image/svg+xml=mpv.desktop
+x-scheme-handler/web+msteams=teams-for-linux.desktop
+x-scheme-handler/lilo=lilo-handler.desktop
+x-scheme-handler/zsa=ZSTray.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;
@@ -46,3 +49,5 @@ x-scheme-handler/mid=userapp-Thunderbird-QJ52S3.desktop;
 message/rfc822=userapp-Thunderbird-QJ52S3.desktop;
 x-scheme-handler/net.thunderbird=userapp-Thunderbird-1JO1S3.desktop;
 image/x-eps=gimp.desktop;
+x-scheme-handler/web+msteams=teams-for-linux.desktop;
+x-scheme-handler/zsa=ZSTray.desktop;

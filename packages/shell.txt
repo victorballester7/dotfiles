@@ -25,4 +25,5 @@ sshpass
 ttf-cascadia-mono-nerd
 ttf-nerd-fonts-symbols
 ttf-liberation
+ttf-dejavu
 noto-fonts-emoji

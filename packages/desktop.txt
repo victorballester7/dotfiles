@@ -5,7 +5,7 @@ hyprcursor
 hyprutils
 hyprpicker
 xdg-desktop-portal-hyprland
-noctalia-git
+noctalia
 matugen
 walker
 elephant

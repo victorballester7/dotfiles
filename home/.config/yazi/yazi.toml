@@ -9,6 +9,9 @@ zathura = [
 document-viewer = [
     { run = 'evince %s >/dev/null 2>&1', desc = "Document Viewer", orphan = true, for = "unix" }
 ]
+libreoffice = [
+    { run = 'libreoffice --draw %s >/dev/null 2>&1', desc = "LibreOffice", orphan = true, for = "unix" }
+]
 zen = [
     { run = 'for f in %s; do zen-browser --new-tab "file://$(realpath "$f")"; done >/dev/null 2>&1', desc = "Zen Browser", orphan = true, for = "unix" }
 ]
@@ -18,6 +21,6 @@ open = [
 
 [open]
 prepend_rules = [
-    { mime = "application/pdf", use = [ "zathura", "document-viewer", "zen" ] },
+    { mime = "application/pdf", use = [ "zathura", "document-viewer", "libreoffice", "zen" ] },
 ]
 

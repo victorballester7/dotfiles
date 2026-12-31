@@ -2,6 +2,9 @@
 zen-browser-bin
 chromium
 thunderbird
+aerc
+w3m
+rbw
 telegram-desktop
 teams-for-linux
 spotify
