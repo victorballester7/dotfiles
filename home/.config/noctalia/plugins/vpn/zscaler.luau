@@ -1,5 +1,5 @@
--- Zscaler bar toggle: icon reflects whether zstunnel is running; left click starts/stops it,
--- right click opens a menu mirroring the official tray menu.
+-- Zscaler bar toggle: icon reflects whether zstunnel is running; left click starts/stops it.
+-- Right click is bound in plugin.toml ([widget.actions]) to the menu mirroring the official tray menu.
 local common = require("./common.luau")
 
 local active = false
@@ -37,10 +37,6 @@ function onClick()
     busy = false
     refresh()
   end)
-end
-
-function onRightClick()
-  noctalia.togglePanel("victor/vpn:zscaler-menu")
 end
 
 -- `noctalia msg plugin <id> focused toggle` acts like a left click (handy for keybinds).

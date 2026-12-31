@@ -6,32 +6,28 @@ local armed = true
 
 noctalia.setUpdateInterval((noctalia.getConfig("poll_seconds") or 5) * 1000)
 
-local function readMeminfo()
-  local text = noctalia.readFile("/proc/meminfo")
-  if text == nil then
+-- Shared system monitor sample (MemTotal - MemAvailable); nil while [system.monitor] is
+-- disabled or before the first memory sample.
+local function readRam()
+  local stats = noctalia.systemStats()
+  if stats == nil or stats.ram.totalMb == 0 then
     return nil
   end
-  local total = tonumber(string.match(text, "MemTotal:%s+(%d+)"))
-  local available = tonumber(string.match(text, "MemAvailable:%s+(%d+)"))
-  if total == nil or available == nil or total == 0 then
-    return nil
-  end
-  return total, available
+  return stats.ram
 end
 
 function update()
-  local total, available = readMeminfo()
-  if total == nil then
+  local ram = readRam()
+  if ram == nil then
     return
   end
-  local usedKiB = total - available
-  local pct = usedKiB / total * 100
+  local pct = ram.usagePercent
 
   if armed and pct >= threshold then
     armed = false
     noctalia.notifyError(
       "High memory usage",
-      string.format("RAM at %.0f%% (%.1f / %.1f GiB used)", pct, usedKiB / 1048576, total / 1048576)
+      string.format("RAM at %.0f%% (%.1f / %.1f GiB used)", pct, ram.usedMb / 1024, ram.totalMb / 1024)
     )
   elseif not armed and pct < threshold - margin then
     armed = true

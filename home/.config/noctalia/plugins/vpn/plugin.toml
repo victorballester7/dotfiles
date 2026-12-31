@@ -5,7 +5,7 @@
 id = "victor/vpn"
 name = "VPN Toggles"
 version = "1.0.0"
-plugin_api = 24
+plugin_api = 33
 author = "victor"
 icon = "shield-lock"
 description = "Bar toggles for Tailscale and Zscaler that never run both at once."
@@ -28,6 +28,9 @@ entry = "tailscale.luau"
 [[widget]]
 id = "zscaler"
 entry = "zscaler.luau"
+
+  [widget.actions]
+  right = "panel-toggle victor/vpn:zscaler-menu"
 
 [[panel]]
 id = "zscaler-menu"

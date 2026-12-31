@@ -3,8 +3,14 @@ local M = {}
 
 -- `units` are switched in order; `status` decides whether the VPN counts as up.
 -- zsaservice watches zstunnel and restarts it within a second, so it must go down first.
+-- ZSTray (a --user unit) holds the login session: without it zstunnel only half connects
+-- until the app is opened by hand, so it is started alongside the system units.
 M.TAILSCALE = { name = "Tailscale", status = "tailscaled.service", units = { "tailscaled.service" } }
-M.ZSCALER = { name = "Zscaler", status = "zstunnel.service", units = { "zsaservice.service", "zstunnel.service" } }
+M.ZSCALER = {
+  name = "Zscaler",
+  status = "zstunnel.service",
+  units = { "zsaservice.service", "zstunnel.service", { unit = "ZSTray.service", user = true } },
+}
 
 function M.isActive(vpn, cb)
   noctalia.runAsync({ "systemctl", "is-active", "--quiet", vpn.status }, function(result)
@@ -17,14 +23,31 @@ end
 local SYSTEMCTL_TIMEOUT_MS = 30000
 
 -- --no-ask-password: fail instead of popping a polkit prompt if the rule is missing.
+-- After a kernel upgrade without a reboot, pacman has already removed the running
+-- kernel's modules, so `tun` can't load and tailscaled/zstunnel crash-loop.
+local function kernelHint(cb)
+  noctalia.runAsync({ "sh", "-c", 'test -d "/lib/modules/$(uname -r)"' }, function(result)
+    if result.exitCode ~= 0 then
+      cb("\nThe kernel was upgraded and its modules are gone: reboot to fix.")
+    else
+      cb("")
+    end
+  end)
+end
+
 local function setUnits(vpn, start, index, cb)
-  local unit = vpn.units[index]
-  if unit == nil then
+  local entry = vpn.units[index]
+  if entry == nil then
     cb()
     return
   end
+  local unit = if type(entry) == "table" then entry.unit else entry
   local verb = start and "start" or "stop"
-  noctalia.runAsync({ "systemctl", "--no-ask-password", verb, unit }, function(result)
+  local cmd = { "systemctl", "--no-ask-password", verb, unit }
+  if type(entry) == "table" and entry.user then
+    cmd = { "systemctl", "--user", verb, unit }
+  end
+  noctalia.runAsync(cmd, function(result)
     if result.exitCode ~= 0 then
       local reason = result.stderr
       if result.timedOut then
@@ -32,8 +55,10 @@ local function setUnits(vpn, start, index, cb)
       elseif reason == "" then
         reason = `systemctl {verb} {unit} exited with code {result.exitCode}`
       end
-      noctalia.notifyError(`Could not {verb} {vpn.name}`, reason)
-      cb()
+      kernelHint(function(hint)
+        noctalia.notifyError(`Could not {verb} {vpn.name}`, reason .. hint)
+        cb()
+      end)
       return
     end
     setUnits(vpn, start, index + 1, cb)

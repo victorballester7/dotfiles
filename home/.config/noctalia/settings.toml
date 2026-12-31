@@ -14,10 +14,10 @@ order = [ "workspaces", "topbar" ]
     [bar.topbar]
     auto_hide = true
     background_opacity = 0.80000001192092896
-    border = "outline"
+    border = "outline_variant"
     border_width = 1.0
     capsule = false
-    capsule_fill = "surface_variant"
+    capsule_fill = "surface_container"
     capsule_group = []
     capsule_opacity = 1.0
     capsule_padding = 6.0
@@ -48,10 +48,10 @@ order = [ "workspaces", "topbar" ]
     [bar.workspaces]
     auto_hide = false
     background_opacity = 0.0
-    border = "outline"
+    border = "outline_variant"
     border_width = 0.0
     capsule = true
-    capsule_fill = "surface_variant"
+    capsule_fill = "surface_container"
     capsule_group = []
     capsule_opacity = 0.75
     capsule_padding = 6.0
@@ -63,7 +63,7 @@ order = [ "workspaces", "topbar" ]
     font_weight = 500
     layer = "top"
     margin_edge = 10
-    margin_ends = 180
+    margin_ends = 60
     padding = 14
     panel_overlap = 1
     position = "right"
@@ -78,6 +78,10 @@ order = [ "workspaces", "topbar" ]
     start = []
     thickness = 34
     widget_spacing = 6
+
+        # Clicks around the workspace pills go to the window below, not the (transparent) bar.
+        [bar.workspaces.dead_zone]
+        click_through = true
 
 [battery]
 warning_threshold = 20
@@ -169,7 +173,7 @@ wifi_enabled = []
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
-pre_action_fade_seconds = 2.0
+pre_action_fade_seconds = 3.0
 
     [idle.behavior.lock]
     action = "lock"
@@ -321,7 +325,7 @@ scale = 1.25
     wifi = true
 
 [plugins]
-enabled = [ "victor/ram-alert", "victor/laptop-screen", "victor/vpn", "weinguyen/procmon" ]
+enabled = [ "victor/ram-alert", "victor/laptop-screen", "victor/vpn", "tordex/processes" ]
 
     [[plugins.source]]
     enabled = true
@@ -336,7 +340,6 @@ enabled = [ "victor/ram-alert", "victor/laptop-screen", "victor/vpn", "weinguyen
     name = "my-repo"
 
 [shell]
-app_icon_colorize = false
 avatar_path = ""
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
@@ -512,6 +515,7 @@ refresh_minutes = 30
 unit = "metric"
 
 [widget.active_window]
+colorize_icons = false
 icon_size = 14.0
 max_length = 260.0
 min_length = 80.0
@@ -531,7 +535,7 @@ stat = "cpu_usage"
 type = "sysmon"
 
     [widget.cpu.actions]
-    left = "panel-toggle weinguyen/procmon:panel"
+    left = "panel-toggle tordex/processes:panel"
 
 [widget.date]
 format = "{:%a %d %b}"
@@ -552,6 +556,7 @@ type = "victor/laptop-screen:toggle"
 type = "victor/vpn:tailscale"
 
 [widget.tray]
+colorize_icons = false
 # ZSTray stays running (the vpn plugin drives its menu) but is replaced by victor/vpn:zscaler.
 hidden = [ "ZSTray" ]
 type = "tray"
@@ -595,9 +600,9 @@ type = "volume"
 stat = "ram_pct"
 type = "sysmon"
 
-    # Left click: btop-style process list (community plugin weinguyen/procmon).
+    # Left click: process list (community plugin tordex/processes).
     [widget.ram.actions]
-    left = "panel-toggle weinguyen/procmon:panel"
+    left = "panel-toggle tordex/processes:panel"
 
 [widget.spacer]
 type = "spacer"
@@ -611,15 +616,16 @@ stat = "cpu_temp"
 type = "sysmon"
 
     [widget.temp.actions]
-    left = "panel-toggle weinguyen/procmon:panel"
+    left = "panel-toggle tordex/processes:panel"
 
 [widget.weather]
 show_condition = false
 type = "weather"
 
 [plugin_settings."nightwatch75/file-search"]
-# hosts/ and OneDrive/ are sshfs/rclone mounts: walking them over the network blows the 3 min index timeout.
-exclude_dirs = ".git, node_modules, .cache, .venv, hosts, OneDrive, nektar"
+# hosts/ and Nextcloud/ are sshfs/rclone mounts: walking them over the network blows the 3 min index timeout.
+exclude_dirs = ".git, node_modules, .cache, .venv, hosts, Nextcloud, nektar"
 
-[plugin_settings."weinguyen/procmon"]
-sort_by = "mem"
+[widget.workspaces]
+colorize_icons = false
+type = "workspaces"

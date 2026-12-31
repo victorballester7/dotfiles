@@ -1,7 +1,7 @@
 id = "victor/ram-alert"
 name = "RAM Alert"
 version = "1.0.0"
-plugin_api = 3
+plugin_api = 33
 author = "victor"
 icon = "alert-triangle"
 description = "Sends a notification when RAM usage exceeds a threshold."
